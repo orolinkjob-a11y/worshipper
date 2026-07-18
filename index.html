@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worshiper Media</title>
+    <link rel="icon" type="image/png" href="worship medialogo.jpg">
+    <meta name="description" content="Spreading God's love through translated songs in multiple languages. Subscribe to our YouTube channel for evangelism music.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="styles/nav.css">
+    <style>
+    .nav-mobile {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-white);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .nav-mobile.active {
+        transform: translateX(0);
+    }
+
+    .nav-mobile a {
+        font-size: 1.5rem;
+        color: var(--color-text);
+        text-decoration: none;
+        margin: 20px 0;
+        transition: color 0.3s ease;
+    }
+
+    .nav-mobile a:hover {
+        color: var(--color-accent);
+    }
+
+    /* Mobile Menu */
+    .nav-mobile {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-white);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .nav-mobile.active {
+        transform: translateX(0);
+    }
+
+    .nav-mobile a {
+        font-size: 1.5rem;
+        color: var(--color-text);
+        text-decoration: none;
+        margin: 20px 0;
+        transition: color 0.3s ease;
+    }
+
+    .nav-mobile a:hover {
+        color: var(--color-accent);
+    }
+
+    header video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        filter: brightness(0.6);
+        background-image: url('background-image.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .hero-content h1 { font-size: 3.5rem; }
+        .hero-content p { font-size: 1.4rem; }
+        .about-content { flex-direction: column; }
+        .video-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .language-list { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+    }
+
+    @media (max-width: 908px) {
+        nav { padding: 10px 5%; }
+        .nav-links { display: none; }
+        .nav-toggle { display: block; }
+        .nav-mobile { display: flex; }
+        .hero-content h1 { font-size: 2.5rem; }
+        .hero-content p { font-size: 1.2rem; }
+        .cta-button { padding: 14px 30px; font-size: 1.1rem; }
+        section { padding: 60px 5%; }
+        h2 { font-size: 2.5rem; }
+        .video-item iframe { height: 180px; }
+        .language-search input { width: 100%; }
+        .donate-button {
+font-size: 0.95rem;
+padding: 8px 18px;
+}
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-logo animate-fade">
+            <img src="worship medialogo.jpg" alt="Fill Us with Your Love Logo" aria-label="Website Logo">
+        </div>
+        <div class="nav-links">
+            <a href="#about" aria-label="About Section">About</a>
+            <a href="#featured" aria-label="Featured Translations">Videos</a>
+            <a href="#community" aria-label="Community Section">Community</a>
+            <a href="#fuwyl" aria-label="FUWYL">FUWYL</a>
+        </div>
+
+        <button class="donate-button" 
+                    onclick="window.open('https://www.paypal.com/paypalme/worshippermedia','_blank')" 
+                    aria-label="Donate Now">
+                ❤️ Donate
+        </button>
+
+        <i class="nav-toggle fas fa-bars" aria-label="Open Mobile Menu"></i>
+    </nav>
+    <div class="nav-mobile">
+        <i class="nav-toggle fas fa-times" style="position: absolute; top: 20px; right: 20px;" aria-label="Close Mobile Menu"></i>
+        <a href="#about">About</a>
+        <a href="#featured">Featured</a>
+        <a href="#community">Community</a>
+        <a href="#fuwyl" aria-label="FUWYL">FUWYL</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header>
+        <video autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-worshipers-in-a-church-2233-large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1 class="animate-slide-left">Worshiper Media</h1>
+            <p class="animate-slide-right">Spreading God's Message of Love Through Song and Christ-Centered Literature</p>
+            <button class="cta-button animate-pulse" aria-label="Subscribe to YouTube channel">Subscribe on YouTube</button>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="animate-fade">About Worshiper Media</h2>
+        <div class="about-content">
+            <div class="about-text animate-slide-left">
+                <p>Our mission is to share uplifting Christ-Centered / Bible-based literature, teaching materials and songs in up to 60+ languages.
+                <p>We endeavor to spread God's message of love, unity, and hope to people around the world in a language that is closer to their Heart-Language or Mother-Tongue..</p>
+                <p>
+                  You are welcome to screen the videos freely in churches, ministries, and non-commercial projects etc directly from our channels: 
+                  <a href="https://worshipper.info" target="_blank" rel="noopener noreferrer">WORSHIPPER.info</a> | 
+                  <a href="https://visualbible.info" target="_blank" rel="noopener noreferrer">VISUALBIBLE.info</a> | 
+                  <a href="https://worship.biz" target="_blank" rel="noopener noreferrer">WORSHIP.biz</a> | 
+                  <a href="https://hdccm.com" target="_blank" rel="noopener noreferrer">HDCCM.com</a> | 
+                  <a href="https://fuwyl.com" target="_blank" rel="noopener noreferrer">FUWYL.com</a>.
+                </p>
+                          <div class="impact-stats">
+                    
+                </div>
+            </div>
+            <div class="about-video animate-slide-right">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/eYJmT-b-MYY?si=EzaS611mSf2PlsLt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!--fuwyl section-->
+
+    <section id="fuwyl">
+    <h2 class="animate-fade">FILL US WITH YOUR LOVE | FUWYL</h2>
+    <div class="video-grid">
+
+        <a href="https://youtu.be/ymaRyaQvZ3w" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/ymaRyaQvZ3w?si=TRdpRG4z3G7V7lQM" title="Christmas Carols" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">The Old Is Gone</div>
+        </div>
+        </a>
+
+        <a href="https://youtu.be/I-fuizPhefc" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/I-fuizPhefc?si=vKQGLN9CXxXyy0kY" title="Christmas Carols" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Christmas Carols</div>
+        </div>
+        </a>
+
+        <a href="https://youtu.be/0M_9DdkrWFU" target="_blank">
+        <div class="video-item animate-zoom" role="button" tabindex="0" onclick="showModal('Project 1: Gabrielle Version')" onkeypress="if(event.key === 'Enter') showModal('Project 1: Gabrielle Version')">
+            <iframe src="https://www.youtube.com/embed/0M_9DdkrWFU?si=kUS41DksD-Si8bQg" title=" " loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            <div class="video-caption">FILL US WITH YOUR LOVE | FUWYL 1</div>
+        </div>
+        </a>
+
+        <a href="https://youtu.be/2EegjZsDfvc" target="_blank">
+            <div class="video-item animate-zoom" role="button" tabindex="0" onclick="showModal('Project 1: Gabrielle Version')" onkeypress="if(event.key === 'Enter') showModal('Project 1: Gabrielle Version')">
+                <iframe src="https://www.youtube.com/embed/2EegjZsDfvc?si=QqhdssjvWZjkUF19" title=" " loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-caption">FILL US WITH YOUR LOVE | FUWYL 2</div>
+            </div>
+        </a>
+        
+        <a href="https://youtu.be/TZbJn0Fo2es" target="_blank">
+            <div class="video-item animate-zoom" role="button" tabindex="0" onclick="showModal('Project 1: Gabrielle Version')" onkeypress="if(event.key === 'Enter') showModal('Project 1: Gabrielle Version')">
+                <iframe src="https://www.youtube.com/embed/TZbJn0Fo2es?si=oXG-iIiXcs-ZUz5j" title=" " loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-caption">FILL US WITH YOUR LOVE | FUWYL 3</div>
+            </div> 
+        </a>
+
+        <a href="https://youtu.be/ljkis6gTIio" target="_blank">
+            <div class="video-item animate-zoom" role="button" tabindex="0" onclick="showModal('Project 1: Gabrielle Version')" onkeypress="if(event.key === 'Enter') showModal('Project 1: Gabrielle Version')">
+                <iframe src="https://www.youtube.com/embed/ljkis6gTIio?si=dDb0_nhzZqDDGmYp" title=" " loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-caption">FILL US WITH YOUR LOVE | FUWYL 4</div>
+            </div> 
+        </a>
+
+        <a href="https://youtu.be/IE9E3Ypxwuc" target="_blank">
+            <div class="video-item animate-zoom" role="button" tabindex="0" onclick="showModal('Project 1: Gabrielle Version')" onkeypress="if(event.key === 'Enter') showModal('Project 1: Gabrielle Version')">
+                <iframe src="https://www.youtube.com/embed/IE9E3Ypxwuc?si=FsVfcDj_F7peHzcz" title=" " loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="video-caption">DESPAIR</div>
+            </div> 
+        </a>
+
+    </div>
+</section>
+
+    <!-- Featured Content Section -->
+    <section id="featured">
+    <h2 class="animate-fade">Featured Playlists</h2>
+    <div class="video-grid">
+        
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmRAJCHuGJ5n1G-5k5qJ2cI-" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmRAJCHuGJ5n1G-5k5qJ2cI-&autoplay=0&enablejsapi=1" title="Project 1: Gabrielle Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 1: Gabrielle</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmRZ_4edcdieHKNdmNu4NQ3J" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmRZ_4edcdieHKNdmNu4NQ3J&autoplay=0&enablejsapi=1" title="Project 2: A World In Pain Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 2: A World In Pain</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmQFsLmXNrPPeJ6hqexc8niN" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmQFsLmXNrPPeJ6hqexc8niN&autoplay=0&enablejsapi=1" title="Project 3: Bloodwashed Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 3: Bloodwashed</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmTp7QmJrgwbPWoZBQZbeXOd" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmTp7QmJrgwbPWoZBQZbeXOd&autoplay=0&enablejsapi=1" title="Project 4: Polly Esther Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 4: Polly Esther</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmS2Q9gsVbfdvay_MHXn7fp8" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmS2Q9gsVbfdvay_MHXn7fp8&autoplay=0&enablejsapi=1" title="Project 5: Bed of Roses Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 5: Bed of Roses</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmTM9VBgY8g772harg0d_zET" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmTM9VBgY8g772harg0d_zET&autoplay=0&enablejsapi=1" title="Project 6: Madness Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 6: Madness</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmSHEvT5JLanNnLcGsAzp-LY" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmSHEvT5JLanNnLcGsAzp-LY&autoplay=0&enablejsapi=1" title="Project 7: A Touch of Heaven Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 7: A Touch of Heaven</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmRfqomtP-JItoOK-IxSWWVl" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmRfqomtP-JItoOK-IxSWWVl&autoplay=0&enablejsapi=1" title="Project 8: The Path Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 8: The Path</div>
+        </div>
+        </a>
+
+         <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmQJatKz_4QI9h1lJmpuy5kE" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?si=v4TD1HpeO-LBYntV&amp;list=PLZ-Bkhyr_AmQJatKz_4QI9h1lJmpuy5kE" title="Narrated Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Project 9: Save Me</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmTGUprtW7BZvXPK2Ri3ji2w" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmTGUprtW7BZvXPK2Ri3ji2w&autoplay=0&enablejsapi=1" title="Fishers of Men Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Fishers of Men</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmRUhAnZEmDbHqEpdEFYqtQ5" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmRUhAnZEmDbHqEpdEFYqtQ5&autoplay=0&enablejsapi=1" title="Worshipper Music Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Worshipper Music</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmQO0xQIKyX9fFjRVhNDElGH" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmQO0xQIKyX9fFjRVhNDElGH&autoplay=0&enablejsapi=1" title="Commissioned Work Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Commissioned Work</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmQMukDG9-XaE9uRLQHKpaqg" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmQMukDG9-XaE9uRLQHKpaqg&autoplay=0&enablejsapi=1" title="Where Is God Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Where Is God</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmTwDs-qg3PJeKaR3peL5xFF" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmTwDs-qg3PJeKaR3peL5xFF&autoplay=0&enablejsapi=1" title="Unconditional Love of God Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Unconditional Love of God</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmRlI_E2_BmzCBbc1MG9mWlK" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmRlI_E2_BmzCBbc1MG9mWlK&autoplay=0&enablejsapi=1" title="Why We Don’t Bless Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Why We Don’t Bless</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmT1w1BaPPCvXY01-goubimr" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmT1w1BaPPCvXY01-goubimr&autoplay=0&enablejsapi=1" title="The Colt Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">The Colt</div>
+        </div>
+        </a>
+
+        <a href="https://www.youtube.com/playlist?list=PLZ-Bkhyr_AmS9bm07k8sYOoU7Bo9LYMt8" target="_blank">
+        <div class="video-item animate-zoom">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PLZ-Bkhyr_AmS9bm07k8sYOoU7Bo9LYMt8&autoplay=0&enablejsapi=1" title="Narrated Playlist" loading="lazy" allowfullscreen></iframe>
+            <div class="video-caption">Narrated</div>
+        </div>
+        </a>
+
+    </div>
+</section>
+
+    <!-- Community Section -->
+    <section id="community">
+        <h2 class="animate-fade">Community & Engagement</h2>
+        <div class="testimonials">
+            <div class="testimonial animate-slide-left">
+                <p>"This translation touched my heart in my native tongue—thank you!"</p>
+                <p><strong>- Keresa Biyena</strong></p>
+            </div>
+            <div class="testimonial animate-slide-right">
+                <p>"Inspiring and uplifting! God's love knows no language barriers."</p>
+                <p><strong>- Viewer from India</strong></p>
+            </div>
+            <div class="testimonial animate-slide-left">
+                <p>"Amazing work! Helped me share faith with friends."</p>
+                <p><strong>- Viewer from France</strong></p>
+            </div>
+            <div class="testimonial animate-slide-right">
+                <p>"The music brings us closer to God, no matter the language."</p>
+                <p><strong>- Viewer from Brazil</strong></p>
+            </div>
+        </div>
+        <div class="social-feeds">
+            <i class="social-icon fab fa-facebook" role="button" tabindex="0" onclick="openSocial('facebook')" onkeypress="if(event.key === 'Enter') openSocial('facebook')" aria-label="Visit our Facebook"></i>
+            <i class="social-icon fab fa-youtube" role="button" tabindex="0" onclick="openSocial('youtube')" onkeypress="if(event.key === 'Enter') openSocial('youtube')" aria-label="Visit our YouTube"></i>
+        </div>
+        <!--
+        <div id="prayerRequest" class="prayer-form">
+            <h3 class="animate-fade">Prayer Request</h3>
+            <form
+            action="https://formspree.io/f/meovjkpw"
+            method="POST"
+>
+            <textarea name="message" placeholder="Share your prayer request" aria-label="Enter your prayer request"></textarea>
+            <button type="submit" class="cta-button animate-pulse" aria-label="Submit" >Submit Prayer</button>
+            </form>
+        </div>
+    -->
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Fill Us with Your Love Translations. All rights reserved.</p>
+        <div>
+            <a href="terms.html" aria-label="Terms of Use">Terms of Use</a> |
+            <a href="mailto:churches@gmail.com" aria-label="Contact Us">Contact Us</a>
+        </div>
+        <button class="cta-button animate-pulse" 
+        onclick="window.open('https://www.paypal.com/paypalme/worshippermedia', '_blank')" 
+        aria-label="Donate to support our mission">
+        Donate to Support
+        </button>
+
+    </footer>
+
+    <!-- Modal -->
+    <div id="myModal" class="modal" role="dialog">
+        <div class="modal-content">
+            <span class="close" role="button" tabindex="0" onclick="closeModal()" onkeypress="if(event.key === 'Enter') closeModal()" aria-label="Close modal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p>Enjoy this translation! Subscribe to our YouTube channel for more inspiring content.</p>
+            <button class="cta-button animate-pulse" onclick="subscribe()" aria-label="Subscribe to YouTube channel">Subscribe Now</button>
+        </div>
+    </div>
+    <script>
+
+// --- Featured Section ---
+const translationsFeatured = [
+  { language: "Project 1: Gabrielle", url: "PLZ-Bkhyr_AmRAJCHuGJ5n1G-5k5qJ2cI-" },
+  { language: "Project 2: A World In Pain", url: "PLZ-Bkhyr_AmRZ_4edcdieHKNdmNu4NQ3J" },
+  { language: "Project 3: Bloodwashed", url: "PLZ-Bkhyr_AmQFsLmXNrPPeJ6hqexc8niN" },
+  { language: "Project 4: Polly Esther", url: "PLZ-Bkhyr_AmTp7QmJrgwbPWoZBQZbeXOd" },
+  { language: "Project 5: Bed of Roses", url: "PLZ-Bkhyr_AmS2Q9gsVbfdvay_MHXn7fp8" },
+  { language: "Project 6: Madness", url: "PLZ-Bkhyr_AmTM9VBgY8g772harg0d_zET" },
+  { language: "Project 7: A Touch of Heaven", url: "PLZ-Bkhyr_AmSHEvT5JLanNnLcGsAzp-LY" },
+  { language: "Project 8: The Path", url: "PLZ-Bkhyr_AmRfqomtP-JItoOK-IxSWWVl" }
+];
+
+/**
+const featuredGrid = document.querySelector("#featured .video-grid");
+featuredGrid.innerHTML = "";
+
+translationsFeatured.forEach(item => {
+  const embedUrl = `https://www.youtube.com/embed/videoseries?list=${item.url}&autoplay=0&enablejsapi=1`;
+  const div = document.createElement("div");
+  div.className = "video-item animate-zoom";
+  div.onclick = () => showModal(item.language);
+
+  const iframe = document.createElement("iframe");
+  iframe.src = embedUrl;
+  iframe.title = `${item.language} Playlist`;
+  iframe.loading = "lazy";
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  iframe.allowFullscreen = true;
+
+  const caption = document.createElement("div");
+  caption.className = "video-caption";
+  caption.textContent = item.language;
+
+  div.append(iframe, caption);
+  featuredGrid.appendChild(div);
+});
+
+
+// --- Fill Us With Your Love Section (FUWYL) ---
+const translationsFUWYL = [
+  { language: "Fishers of Men", url: "PLZ-Bkhyr_AmTGUprtW7BZvXPK2Ri3ji2w" },
+  { language: "Worshipper Music", url: "PLZ-Bkhyr_AmRUhAnZEmDbHqEpdEFYqtQ5" },
+  { language: "Commissioned Work", url: "PLZ-Bkhyr_AmQO0xQIKyX9fFjRVhNDElGH" },
+  { language: "Where Is God", url: "PLZ-Bkhyr_AmQMukDG9-XaE9uRLQHKpaqg" },
+  { language: "Unconditional Love of God", url: "PLZ-Bkhyr_AmTwDs-qg3PJeKaR3peL5xFF" },
+  { language: "Why We Don’t Bless", url: "PLZ-Bkhyr_AmRlI_E2_BmzCBbc1MG9mWlK" },
+  { language: "The Colt", url: "PLZ-Bkhyr_AmT1w1BaPPCvXY01-goubimr" },
+  { language: "Narrated", url: "PLZ-Bkhyr_AmS9bm07k8sYOoU7Bo9LYMt8" }
+];
+
+const fuwylGrid = document.querySelector("#FUWYL .video-grid");
+fuwylGrid.innerHTML = "";
+
+translationsFUWYL.forEach(item => {
+  const embedUrl = `https://www.youtube.com/embed/videoseries?list=${item.url}&autoplay=0&enablejsapi=1`;
+  const div = document.createElement("div");
+  div.className = "video-item animate-zoom";
+  div.onclick = () => showModal(item.language);
+
+  const iframe = document.createElement("iframe");
+  iframe.src = embedUrl;
+  iframe.title = `${item.language} Playlist`;
+  iframe.loading = "lazy";
+  iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  iframe.allowFullscreen = true;
+
+  const caption = document.createElement("div");
+  caption.className = "video-caption";
+  caption.textContent = item.language;
+
+  div.append(iframe, caption);
+  fuwylGrid.appendChild(div);
+});
+**/
+
+
+
+        // Navigation Toggle
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMobile = document.querySelector('.nav-mobile');
+            const mobileLinks = document.querySelectorAll('.nav-mobile a');
+
+            // Toggle menu open/close
+            navToggle.addEventListener('click', () => {
+                navMobile.classList.toggle('active');
+                navToggle.classList.toggle('fa-bars');
+                navToggle.classList.toggle('fa-times');
+            });
+
+            // Close menu when clicking a link
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMobile.classList.remove('active');
+                    navToggle.classList.add('fa-bars');
+                    navToggle.classList.remove('fa-times');
+                });
+            });
+
+
+
+        // Scroll Effects
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+            document.getElementById('backToTop').style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+
+        // Smooth Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Subscribe
+        function subscribe() {
+            window.open('https://www.youtube.com/@worshippermedia?sub_confirmation=1', '_blank');
+        }
+
+        // Modal Functions
+        function showModal(title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('myModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('myModal').style.display = 'none';
+        }
+
+        // Playlist Redirect
+        function goToPlaylist(language) {
+            alert(`Redirecting to ${language} playlist on YouTube!`);
+            // window.location.href = `https://www.youtube.com/playlist?list=PLAYLIST_ID_FOR_${language.toUpperCase()}`;
+        }
+
+        // Social Media Links
+        function openSocial(platform) {
+            const urls = {
+                facebook: 'https://facebook.com/VisualBible',
+                youtube: 'https://youtube.com/@worshippermedia'
+            };
+            window.open(urls[platform], '_blank');
+        }
+
+        // Search Languages
+        function searchLanguages(query) {
+            document.querySelectorAll('.language-item').forEach(item => {
+                item.style.display = item.textContent.toLowerCase().includes(query.toLowerCase()) ? 'block' : 'none';
+            });
+        }
+
+        // Prayer Submission
+        function submitPrayer(event) {
+            event.preventDefault();
+            alert('Your prayer request has been received. We are praying for you!');
+        }
+
+        // Intersection Observer for Animations
+        const elements = document.querySelectorAll('.animate-fade, .animate-slide-left, .animate-slide-right, .animate-zoom');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.2 });
+
+        elements.forEach(el => {
+            el.style.opacity = 0;
+            observer.observe(el);
+        });
+
+        // Lyrics Expand
+        document.getElementById('lyrics-snippet').addEventListener('click', function() {
+            if (!this.dataset.expanded) {
+                this.innerHTML += `
+                    <p>Full lyrics:</p>
+                    <p>Fill us with Your love, O Lord,<br>
+                    That we may love others as You love us.<br>
+                    Let Your light shine through our song,<br>
+                    Uniting hearts across the world.</p>`;
+                this.dataset.expanded = true;
+                this.classList.add('animate-float');
+            }
+        });
+
+        // Accessibility: Close Modal on Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+                if (navMobile.classList.contains('active')) {
+                    navMobile.classList.remove('active');
+                    navToggle.classList.add('fa-bars');
+                    navToggle.classList.remove('fa-times');
+                }
+            }
+        });
+
+        // Debug Logs
+        console.log('Website loaded with advanced animations.');
+        console.log('Mobile menu initialized.');
+        console.log('All sections enhanced for responsiveness.');
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
